@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lung Cancer Awareness & Risk Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav>
+  <h2>🫁 CancerCare</h2>
+  <ul>
+    <li onclick="showSection('predict')">Predict</li>
+    <li onclick="showSection('awareness')">Awareness</li>
+    <li onclick="showSection('games')">Games</li>
+    <li onclick="showSection('report')">Report</li>
+  </ul>
+</nav>
+
+<!-- ================= PREDICT ================= -->
+<section id="predict" class="section active">
+  <h1>Lung Cancer Risk Predictor</h1>
+
+  <div class="card">
+    <input id="name" placeholder="Patient Name">
+
+    <label>Age: <span id="ageVal">40</span></label>
+    <input type="range" id="age" min="18" max="90" value="40">
+
+    <label>Smoking Level: <span id="smokingVal">1</span></label>
+    <input type="range" id="smoking" min="0" max="10" value="1">
+
+    <label>Alcohol Intake: <span id="alcoholVal">1</span></label>
+    <input type="range" id="alcohol" min="0" max="10" value="1">
+
+    <label>Chest Pain: <span id="painVal">0</span></label>
+    <input type="range" id="pain" min="0" max="10" value="0">
+
+    <button onclick="predict()">Predict Risk</button>
+  </div>
+
+  <div class="card">
+    <h2 id="scoreText"></h2>
+    <div class="chart-box">
+      <canvas id="riskChart"></canvas>
+    </div>
+
+    <h3>Explanation</h3>
+    <p id="riskMeaning"></p>
+
+    <h3>Risk Factors</h3>
+    <ul id="riskFactors"></ul>
+
+    <h3>Recommended Actions</h3>
+    <ul id="riskSteps"></ul>
+  </div>
+</section>
+
+<!-- ================= AWARENESS ================= -->
+<section id="awareness" class="section">
+  <h1>Lung Cancer Awareness</h1>
+
+  <div class="card">
+    <h3>What is Cancer?</h3>
+    <p>Cancer occurs when abnormal cells grow uncontrollably and may spread to other body parts.</p>
+  </div>
+
+  <div class="card">
+    <h3>What is Lung Cancer?</h3>
+    <p>Lung cancer begins in the lungs and affects breathing. It is one of the leading causes of cancer-related deaths.</p>
+  </div>
+
+  <div class="card">
+    <h3>Common Symptoms</h3>
+    <ul>
+      <li>Persistent cough</li>
+      <li>Chest pain</li>
+      <li>Shortness of breath</li>
+      <li>Fatigue and weight loss</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Causes</h3>
+    <ul>
+      <li>Smoking & passive smoking</li>
+      <li>Air pollution</li>
+      <li>Occupational chemicals</li>
+      <li>Genetic factors</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Prevention</h3>
+    <ul>
+      <li>Avoid smoking</li>
+      <li>Use mask in polluted areas</li>
+      <li>Exercise regularly</li>
+      <li>Routine medical checkups</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Myths vs Facts</h3>
+    <p><b>Myth:</b> Only smokers get lung cancer</p>
+    <p><b>Fact:</b> Non-smokers can also be affected</p>
+  </div>
+</section>
+
+<!-- ================= GAMES ================= -->
+<section id="games" class="section">
+  <h1>Health Games 🎮</h1>
+
+  <div class="card">
+    <h3>Quick Quiz</h3>
+    <p>Which habit is most harmful to lungs?</p>
+    <button onclick="quiz(true)">Smoking</button>
+    <button onclick="quiz(false)">Walking</button>
+    <button onclick="quiz(false)">Yoga</button>
+    <p id="quizResult"></p>
+  </div>
+
+  <div class="card">
+    <h3>Myth Buster</h3>
+    <p>Air pollution can increase lung cancer risk.</p>
+    <button onclick="myth(true)">True</button>
+    <button onclick="myth(false)">False</button>
+    <p id="mythResult"></p>
+  </div>
+
+  <div class="card">
+    <h3>Lifestyle Simulator</h3>
+    <p>Reduce smoking to see risk change</p>
+    <button onclick="simulate()">Reduce Smoking</button>
+    <p id="simResult"></p>
+  </div>
+
+  <div class="card">
+    <h3>🫁 Lung Health Score</h3>
+    <p>Select your daily habits:</p>
+    <label><input type="checkbox" id="gSmoke"> I smoke</label><br>
+    <label><input type="checkbox" id="gPollution"> I live in polluted area</label><br>
+    <label><input type="checkbox" id="gExercise"> I exercise regularly</label><br>
+    <label><input type="checkbox" id="gMask"> I use mask outdoors</label><br><br>
+    <button onclick="healthScore()">Check Lung Health</button>
+    <p id="healthScoreResult"></p>
+  </div>
+
+  <div class="card">
+    <h3>🩺 Symptom Checker</h3>
+    <p>Select symptoms you are experiencing:</p>
+    <label><input type="checkbox" id="sCough"> Persistent cough</label><br>
+    <label><input type="checkbox" id="sPain"> Chest pain</label><br>
+    <label><input type="checkbox" id="sBreath"> Shortness of breath</label><br>
+    <label><input type="checkbox" id="sFatigue"> Fatigue</label><br><br>
+    <button onclick="checkSymptoms()">Check Risk</button>
+    <p id="symptomResult"></p>
+  </div>
+
+  <div class="card">
+    <h3>🌱 Daily Lung Care Challenge</h3>
+    <p id="challengeText"></p>
+    <button onclick="newChallenge()">New Challenge</button>
+  </div>
+
+  <div class="card">
+    <h3>⚡ True/False Rapid Fire</h3>
+    <p>Lung cancer can be detected early with screening.</p>
+    <button onclick="tf(true)">True</button>
+    <button onclick="tf(false)">False</button>
+    <p id="tfResult"></p>
+  </div>
+</section>
+
+<!-- ================= REPORT ================= -->
+<section id="report" class="section">
+  <h1>Patient Report</h1>
+
+  <div class="card">
+    <p><b>Name:</b> <span id="rName">-</span></p>
+    <p><b>Risk Level:</b> <span id="rRisk">-</span></p>
+    <p id="rSummary"></p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
